@@ -412,6 +412,119 @@ p:last-child { margin-bottom: 0; }
   font-weight: 600;
 }
 
+/* --- Visionneuse ---------------------------------------------------------
+   Each gallery photo is a plain link to its file, so it still opens without
+   JavaScript. lightbox.js upgrades those links to a full-screen viewer. */
+.zoom {
+  display: block;
+  cursor: zoom-in;
+}
+.zoom img { transition: opacity 120ms ease; }
+.zoom:hover img { opacity: 0.88; }
+
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  /* Translucent, so the page stays faintly visible behind the photo. */
+  background: rgba(24, 28, 30, 0.66);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  color: var(--snow);
+  overflow: hidden;
+}
+.lightbox::backdrop { background: transparent; }
+.lightbox[open] {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s3) var(--s4);
+  font-size: 0.9375rem;
+  color: var(--snow-muted);
+  font-variant-numeric: tabular-nums;
+}
+.lightbox__tools { display: flex; gap: var(--s2); }
+
+.lightbox__stage {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding-inline: var(--s2);
+  touch-action: pan-y;
+}
+.lightbox__img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+}
+.lightbox__img {
+  cursor: zoom-in;
+  transition: transform 200ms ease;
+}
+.lightbox.is-zoomed .lightbox__img { cursor: zoom-out; }
+.lightbox.is-zoomed .lightbox__stage { overflow: hidden; touch-action: none; }
+.lightbox.is-zoomed .lightbox__nav { opacity: 0; pointer-events: none; }
+.lightbox.is-zoomed .lightbox__plus { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lightbox__img { transition: none; }
+}
+
+.lightbox__caption {
+  margin: 0;
+  padding: var(--s4) var(--gutter) var(--s5);
+  text-align: center;
+  font-size: 0.9375rem;
+  color: var(--snow-muted);
+}
+.lightbox__caption b { color: var(--snow); font-weight: 600; }
+
+.lightbox__btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  background: rgba(35, 40, 42, 0.7);
+  color: var(--snow);
+  font: inherit;
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.lightbox__btn:hover { border-color: var(--snow); }
+.lightbox__btn:focus-visible { outline-color: var(--glacier-pale); }
+.lightbox__btn[hidden] { display: none; }
+
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.lightbox__nav--prev { left: var(--s3); }
+.lightbox__nav--next { right: var(--s3); }
+
+/* On phones the arrows drop below the photo; swiping works too. */
+@media (max-width: 40rem) {
+  .lightbox__nav { top: auto; bottom: var(--s3); transform: none; }
+}
+
 /* --- Déroulé d'un chantier ----------------------------------------------
    Numbered because this genuinely is a sequence. Nothing else is numbered. */
 .steps {
