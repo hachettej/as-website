@@ -32,8 +32,8 @@
   --ink:          #23282a;
   --ink-muted:    #5f6b70;
   --rule:         #dfe4e6;
-  --glacier:      #4a6e86;   /* 5.44:1 on snow  — links, buttons on light */
-  --glacier-pale: #8fb4c9;   /* 5.72:1 on granite — accents inside the band */
+  --glacier:      #22447a;   /* the logo's blue, 9.6:1 on snow — links, buttons on light */
+  --glacier-pale: #a9c1ea;   /* same hue, lightened — accents inside the band */
   --snow-muted:   #b9c2c6;   /* 6.95:1 on granite — secondary text on dark */
 
   --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -62,6 +62,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* Anchored sections must clear the sticky masthead. */
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -149,17 +151,46 @@ p:last-child { margin-bottom: 0; }
    One dark slab. The hero photo hangs past its lower edge so the boundary
    cuts across the image. */
 .crest {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 100% 0%, var(--glacier) 0%, rgba(34, 68, 122, 0) 62%),
+    var(--granite);
+  color: var(--snow);
+}
+
+/* The logo's ridge (Belledonne) stands large behind the hero and runs past
+   the photo's right edge. Anchored from the top so the summits always show;
+   only its foot is cut off by the block's lower edge. */
+.crest::after {
+  content: "";
+  position: absolute;
+  right: -3%;
+  top: var(--s4);
+  width: min(58rem, 95vw);
+  aspect-ratio: 860 / 548;
+  background: url("images/mark.svg") no-repeat center / contain;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.crest > * { position: relative; z-index: 1; }
+
+/* The masthead stays in view so the phone button is always one tap away. */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   background: var(--granite);
   color: var(--snow);
 }
 
 .masthead__inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--s4);
-  padding-block: var(--s5);
+  padding-block: var(--s3);
 }
 
 .wordmark {
@@ -216,6 +247,10 @@ p:last-child { margin-bottom: 0; }
   align-items: center;
   gap: var(--s4);
   margin-top: var(--s6);
+}
+
+@media (max-width: 30rem) {
+  .hero__actions .btn { flex: 1 1 100%; text-align: center; }
 }
 
 /* Sits just below the granite block and is pulled back up into it, so the
@@ -282,21 +317,26 @@ p:last-child { margin-bottom: 0; }
 }
 
 /* --- Services ------------------------------------------------------------ */
-.services { margin: var(--s7) 0 0; }
+.services {
+  display: grid;
+  gap: 0 var(--s6);
+  margin: var(--s7) 0 0;
+}
 
 .service {
   display: grid;
+  align-content: start;
   gap: var(--s2);
   padding-block: var(--s5);
   border-top: 1px solid var(--rule);
 }
-.service:last-child { border-bottom: 1px solid var(--rule); }
 
-@media (min-width: 48rem) {
-  .service {
-    grid-template-columns: minmax(11rem, 20ch) 1fr;
-    gap: var(--s6);
-  }
+@media (min-width: 40rem) {
+  .services { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 62rem) {
+  .services { grid-template-columns: repeat(3, 1fr); }
+  .service { padding-block: var(--s5) var(--s6); }
 }
 
 .service dt {
@@ -314,8 +354,8 @@ p:last-child { margin-bottom: 0; }
 /* --- Réalisations -------------------------------------------------------- */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: var(--s5) var(--s4);
+  grid-template-columns: 1fr;
+  gap: var(--s6) var(--s4);
   margin: var(--s7) 0 0;
   padding: 0;
   list-style: none;
@@ -337,15 +377,23 @@ p:last-child { margin-bottom: 0; }
   color: var(--ink-muted);
 }
 
-/* The span has to sit on the grid item itself, which is the <li>. */
-@media (min-width: 48rem) {
-  .gallery__wide { grid-column: span 2; }
+/* Avant/après pairs take a full row each; the single shots share one.
+   The span has to sit on the grid item itself, which is the <li>. */
+@media (min-width: 36rem) {
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery__wide { grid-column: 1 / -1; }
+}
+@media (min-width: 62rem) {
+  .gallery { grid-template-columns: repeat(4, 1fr); }
 }
 
+/* Stacked on phones, where side by side each panel would be thumbnail-sized. */
 .pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: var(--s2);
+}
+@media (min-width: 36rem) {
+  .pair { grid-template-columns: 1fr 1fr; gap: var(--s4); }
 }
 
 .pair__side { position: relative; }
@@ -357,10 +405,10 @@ p:last-child { margin-bottom: 0; }
   position: absolute;
   left: 0;
   bottom: 0;
-  padding: 0.25rem 0.5rem;
-  background: var(--snow);
-  color: var(--ink);
-  font-size: 0.6875rem;
+  padding: 0.3125rem 0.625rem;
+  background: var(--glacier);
+  color: var(--snow);
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -380,7 +428,6 @@ p:last-child { margin-bottom: 0; }
   padding-block: var(--s5);
   border-top: 1px solid var(--rule);
 }
-.step:last-child { border-bottom: 1px solid var(--rule); }
 
 .step::before {
   content: counter(step, decimal-leading-zero);
@@ -398,20 +445,34 @@ p:last-child { margin-bottom: 0; }
   color: var(--ink-muted);
 }
 
-@media (min-width: 48rem) {
-  .step {
-    grid-template-columns: 3.5rem 1fr;
-    gap: var(--s2) var(--s5);
-    align-items: baseline;
-  }
-  .step::before { grid-row: span 2; }
+.step { align-content: start; }
+
+/* Side by side once there is room: the row itself reads as the sequence,
+   and the rule above each step is drawn in the accent to tie them together. */
+@media (min-width: 40rem) {
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s6); }
 }
+@media (min-width: 62rem) {
+  .steps { grid-template-columns: repeat(4, 1fr); }
+}
+.step { border-top: 2px solid var(--glacier); }
 
 /* --- Zone ---------------------------------------------------------------- */
 .zone__list {
   max-width: var(--measure);
   margin: var(--s5) 0 0;
   color: var(--ink-muted);
+}
+
+/* Heading on the left, text on the right, so a short section fills the row. */
+@media (min-width: 48rem) {
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--s6);
+    align-items: baseline;
+  }
+  .split .zone__list { margin-top: 0; }
 }
 
 /* --- Contact ------------------------------------------------------------- */
@@ -448,6 +509,7 @@ p:last-child { margin-bottom: 0; }
   line-height: 1.7;
   color: var(--ink-muted);
 }
+.contact__detail--gap { margin-top: var(--s4); }
 
 /* --- Colophon ------------------------------------------------------------
    Granite again, so the page is bookended by rock. */
