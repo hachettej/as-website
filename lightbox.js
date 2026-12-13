@@ -5,6 +5,18 @@
   var links = Array.prototype.slice.call(document.querySelectorAll('.gallery a.zoom'));
   if (!links.length || !window.HTMLDialogElement) return;
 
+  // Une vue par photo ; une paire avant/après forme une seule vue, où les
+  // deux photos sont montrées côte à côte pour pouvoir les comparer.
+  var slides = [], slideOf = [];
+  links.forEach(function (link, i) {
+    var figure = link.closest('figure');
+    var pair = figure && figure.querySelector('.pair');
+    var prev = slides[slides.length - 1];
+    if (pair && prev && prev.figure === figure) prev.links.push(link);
+    else slides.push({ figure: figure, links: [link], pair: !!pair });
+    slideOf[i] = slides.length - 1;
+  });
+
   // Icônes dessinées dans le même trait que la loupe.
   function ICON(d) {
     return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"' +
@@ -16,20 +28,21 @@
   box.setAttribute('aria-label', 'Photos des chantiers');
   box.innerHTML =
     '<div class="lightbox__bar">' +
-      '<span class="lightbox__count" aria-live="polite"></span>' +
+      '<span class="lightbox__count"></span>' +
       '<span class="lightbox__tools">' +
         '<button type="button" class="lightbox__btn" data-act="close" aria-label="Fermer">' + ICON('M6 6l12 12M18 6 6 18') + '</button>' +
       '</span>' +
     '</div>' +
     '<div class="lightbox__stage">' +
-      '<img class="lightbox__img" alt="">' +
+      '<div class="lightbox__view"></div>' +
       '<button type="button" class="lightbox__btn lightbox__nav lightbox__nav--prev" data-act="prev" aria-label="Photo précédente">' + ICON('M15 5l-7 7 7 7') + '</button>' +
       '<button type="button" class="lightbox__btn lightbox__nav lightbox__nav--next" data-act="next" aria-label="Photo suivante">' + ICON('M9 5l7 7-7 7') + '</button>' +
     '</div>' +
-    '<p class="lightbox__caption"></p>';
+    '<p class="lightbox__caption" aria-live="polite"></p>';
   document.body.appendChild(box);
 
-  var img = box.querySelector('.lightbox__img');
+  var view = box.querySelector('.lightbox__view');
+  var img = null; // la photo active (celle que la loupe agrandit)
   var count = box.querySelector('.lightbox__count');
   var caption = box.querySelector('.lightbox__caption');
   var stage = box.querySelector('.lightbox__stage');
@@ -72,7 +85,7 @@
   function setOrigin(x, y) {
     // offsetLeft/Width ignorent l'agrandissement : on raisonne sur la photo
     // à sa taille normale, dans la zone d'affichage.
-    var r = stage.getBoundingClientRect();
+    var r = img.offsetParent.getBoundingClientRect();
     var w = img.offsetWidth, h = img.offsetHeight;
     var left = r.left + img.offsetLeft, top = r.top + img.offsetTop;
     var px = Math.min(100, Math.max(0, (x - left) / w * 100));
@@ -80,6 +93,7 @@
     img.style.transformOrigin = px + '% ' + py + '%';
   }
   function setZoom(on, x, y) {
+    if (!img) return;
     zoomed = on;
     box.classList.toggle('is-zoomed', on);
     zoomBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -94,27 +108,49 @@
     }
   }
 
-  function show(i) {
-    setZoom(false);
-    current = (i + links.length) % links.length;
-    var link = links[current];
+  function frame(link) {
     var thumb = link.querySelector('img');
     var tag = link.parentNode.querySelector('.pair__tag');
-    var legend = link.closest('figure').querySelector('figcaption');
-
-    img.src = link.href;
-    img.alt = thumb ? thumb.alt : '';
-    count.textContent = (current + 1) + ' / ' + links.length;
-    caption.textContent = '';
+    var f = document.createElement('div');
+    f.className = 'lightbox__frame';
     if (tag) {
+      var label = document.createElement('span');
+      label.className = 'lightbox__tag';
+      label.textContent = tag.textContent;
+      f.appendChild(label);
+    }
+    var im = document.createElement('img');
+    im.className = 'lightbox__img';
+    im.src = link.href;
+    im.alt = thumb ? thumb.alt : '';
+    f.appendChild(im);
+    return f;
+  }
+
+  function show(i) {
+    setZoom(false);
+    current = (i + slides.length) % slides.length;
+    var slide = slides[current];
+
+    view.textContent = '';
+    view.classList.toggle('lightbox__view--duo', slide.links.length > 1);
+    slide.links.forEach(function (link) { view.appendChild(frame(link)); });
+    var imgs = view.querySelectorAll('.lightbox__img');
+    // Sur une paire, la loupe agit par défaut sur la photo « après ».
+    img = imgs[imgs.length - 1];
+
+    count.textContent = (current + 1) + ' / ' + slides.length;
+    caption.textContent = '';
+    var legend = slide.figure && slide.figure.querySelector('figcaption');
+    if (slide.links.length > 1) {
       var b = document.createElement('b');
-      b.textContent = tag.textContent + ' · ';
+      b.textContent = 'Avant et après · ';
       caption.appendChild(b);
     }
     if (legend) caption.appendChild(document.createTextNode(legend.textContent));
 
-    // Charge la suivante à l'avance pour que le passage soit immédiat.
-    new Image().src = links[(current + 1) % links.length].href;
+    // Charge la vue suivante à l'avance pour que le passage soit immédiat.
+    slides[(current + 1) % slides.length].links.forEach(function (l) { new Image().src = l.href; });
   }
 
   function close() {
@@ -125,8 +161,10 @@
   links.forEach(function (link, i) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
-      show(i);
+      show(slideOf[i]);
       box.showModal();
+      // Le focus part sur « Fermer » : Entrée par réflexe referme la vue.
+      closeBtn.focus();
     });
   });
 
@@ -134,8 +172,11 @@
     var btn = e.target.closest('[data-act]');
     if (!btn) {
       // Un clic sur la photo zoome ou dézoome ; un clic à côté ferme.
-      if (e.target === img) {
-        if (!moved) setZoom(!zoomed, e.clientX, e.clientY);
+      if (e.target.classList.contains('lightbox__img')) {
+        if (moved) return;
+        if (zoomed && e.target !== img) setZoom(false);
+        img = e.target;
+        setZoom(!zoomed, e.clientX, e.clientY);
       } else if (zoomed) setZoom(false);
       else close();
       return;
@@ -156,18 +197,18 @@
   });
 
   // Souris : la zone agrandie suit le pointeur.
-  img.addEventListener('mousemove', function (e) {
-    if (zoomed) setOrigin(e.clientX, e.clientY);
+  view.addEventListener('mousemove', function (e) {
+    if (zoomed && e.target === img) setOrigin(e.clientX, e.clientY);
   });
 
   // Doigt : faire glisser déplace la zone agrandie (dans le sens du geste).
   var moved = false, last = null;
-  img.addEventListener('touchstart', function (e) {
+  view.addEventListener('touchstart', function (e) {
     moved = false;
     last = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
   }, { passive: true });
-  img.addEventListener('touchmove', function (e) {
-    if (!zoomed || !last || e.touches.length !== 1) return;
+  view.addEventListener('touchmove', function (e) {
+    if (!zoomed || !last || e.touches.length !== 1 || e.target !== img) return;
     e.preventDefault();
     var t = e.touches[0];
     var o = (img.style.transformOrigin || '50% 50%').split(' ').map(parseFloat);
@@ -180,7 +221,7 @@
   }, { passive: false });
 
   // Rend le focus à la vignette d'où l'on vient.
-  box.addEventListener('close', function () { links[current].focus(); });
+  box.addEventListener('close', function () { slides[current].links[0].focus(); });
 
   // Glisser du doigt pour changer de photo.
   var startX = null;

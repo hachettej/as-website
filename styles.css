@@ -53,7 +53,11 @@
   --band: clamp(3.5rem, 9vw, 7rem);
   --overhang: clamp(3rem, 12vw, 10rem);
   /* Granite left between the buttons and the photo, where the skyline shows. */
-  --hero-foot: calc(clamp(1.5rem, 4vw, 2.5rem) + clamp(2.5rem, 6vw, 5rem));
+  /* Height of the sticky masthead, and the size of the blue glow that falls
+     from the top right corner across masthead and hero alike. */
+  --mh: 4rem;
+  --glow: 120% 37rem;
+  --hero-foot: calc(clamp(1.5rem, 4vw, 2.5rem) + clamp(2.5rem, 6vw, 5rem) + clamp(1rem, 3vw, 3rem));
 }
 
 /* --- Base ---------------------------------------------------------------- */
@@ -136,6 +140,10 @@ p:last-child { margin-bottom: 0; }
 
 .band--after-hero { padding-top: var(--band); }
 
+/* The skyline under Prestations already separates it from the next
+   section, so that section needs only a short lead-in. */
+#prestations + .band { padding-top: var(--s7); }
+
 /* Arriving from the menu, a section's heading lands just under the sticky
    masthead instead of a full band of empty padding below it. */
 .band[id] { scroll-margin-top: calc(var(--s5) - var(--band)); }
@@ -163,8 +171,10 @@ p:last-child { margin-bottom: 0; }
 .crest {
   position: relative;
   overflow: hidden;
+  /* The glow is centred above this block, at the masthead's top corner, so
+     it carries on from the masthead without a seam. */
   background:
-    radial-gradient(120% 90% at 100% 0%, var(--glacier) 0%, rgba(34, 68, 122, 0) 62%),
+    radial-gradient(var(--glow) at 100% calc(-1 * var(--mh)), var(--glacier) 0%, rgba(34, 68, 122, 0) 62%),
     var(--granite);
   color: var(--snow);
 }
@@ -225,7 +235,10 @@ p:last-child { margin-bottom: 0; }
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--granite);
+  min-height: var(--mh);
+  background:
+    radial-gradient(var(--glow) at 100% 0%, var(--glacier) 0%, rgba(34, 68, 122, 0) 62%),
+    var(--granite);
   color: var(--snow);
 }
 
@@ -271,6 +284,23 @@ p:last-child { margin-bottom: 0; }
   .nav { display: none; }
   /* The one tap that matters on a phone gets a full-size target. */
   .masthead .btn--sm { min-height: 2.75rem; padding-inline: 1.125rem; display: inline-flex; align-items: center; }
+  :root { --mh: 4.25rem; }
+  /* The name is a link home: a full-height target, like the button. */
+  .wordmark { padding-block: 0.4375rem; }
+}
+
+/* On a computer the header button shows the number itself, since a tel:
+   link may not dial anything there; on phones it simply says Appeler. */
+.call__num { display: none; }
+@media (min-width: 46.0625rem) {
+  .call__word { display: none; }
+  .call__num {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
 }
 
 /* Bottom padding has to clear the photo that is pulled up over it. */
@@ -352,7 +382,7 @@ p:last-child { margin-bottom: 0; }
   color: var(--snow);
 }
 .btn--outline:hover {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.08);
   border-color: var(--snow);
   color: var(--snow);
 }
@@ -423,14 +453,17 @@ p:last-child { margin-bottom: 0; }
   color: var(--ink-muted);
 }
 
-/* Avant/après pairs take a full row each; the single shots share one.
-   The span has to sit on the grid item itself, which is the <li>. */
+/* The finished rooms lead, two by two and large. The avant/après pairs
+   follow as supporting evidence: a full row each on tablets, then side by
+   side on a computer. The span has to sit on the grid item, the <li>. */
 @media (min-width: 36rem) {
   .gallery { grid-template-columns: 1fr 1fr; }
   .gallery__wide { grid-column: 1 / -1; }
 }
 @media (min-width: 62rem) {
-  .gallery { grid-template-columns: repeat(4, 1fr); }
+  .gallery__wide { grid-column: auto; }
+  .gallery__wide .pair { gap: var(--s2); }
+  .gallery__wide .pair__tag { padding: 0.1875rem 0.5rem; font-size: 0.75rem; }
 }
 
 /* Stacked on phones, where side by side each panel would be thumbnail-sized. */
@@ -520,6 +553,42 @@ p:last-child { margin-bottom: 0; }
   height: auto;
   object-fit: contain;
   user-select: none;
+}
+/* The view holds one photo, or an avant/après pair side by side (stacked
+   on phones) so the two can be compared at a glance. */
+.lightbox__view {
+  display: flex;
+  gap: var(--s4);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.lightbox__frame {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+}
+.lightbox__view--duo .lightbox__frame { overflow: hidden; }
+.lightbox__view--duo .lightbox__img { max-height: calc(100% - 2rem); }
+.lightbox__tag {
+  padding: 0.1875rem 0.5rem;
+  background: var(--glacier);
+  color: var(--snow);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+/* Room on each side for the arrows, so they never sit on a photo. */
+@media (min-width: 40.0625rem) {
+  .lightbox__view--duo { padding-inline: 3.5rem; }
+}
+@media (max-width: 40rem) {
+  .lightbox__view--duo { flex-direction: column; gap: var(--s3); }
 }
 .lightbox__img {
   cursor: zoom-in;
@@ -617,7 +686,7 @@ p:last-child { margin-bottom: 0; }
   .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s6); }
 }
 /* Four across only when each step gets a readable line length. */
-@media (min-width: 75rem) {
+@media (min-width: 90rem) {
   .steps { grid-template-columns: repeat(4, 1fr); }
 }
 .step { border-top: 2px solid var(--glacier); }
@@ -655,6 +724,162 @@ p:last-child { margin-bottom: 0; }
   background: linear-gradient(#3b4145, var(--granite) 70%);
   -webkit-mask: url("images/belledonne.svg") no-repeat center bottom / 100% 100%;
   mask: url("images/belledonne.svg") no-repeat center bottom / 100% 100%;
+}
+
+/* On phones the page alternates snow and granite, with the range at each
+   change: under Prestations the skyline is drawn solid and its summits are
+   named; Réalisations sits on granite and the snow rises back into the
+   Déroulé. A pale horizon also stays at the foot of the screen while the
+   white sections scroll past, so the mountains are never out of sight.
+   Summit positions are computed from Grenoble on real elevation data:
+   --x and --h place each summit as a fraction of the skyline's width and
+   height, --l is the length of its leader line (--ld on wider screens). */
+.peaks { display: none; }
+
+/* On wider screens the names sit above the pencil skyline of Prestations,
+   which spans the full width. */
+@media (min-width: 46.0625rem) {
+  #prestations.band--ridge { padding-bottom: calc(min(26vw, 22rem) + 8rem); }
+  #prestations .peaks {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(min(26vw, 22rem) + 8rem);
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .peaks__box { position: absolute; left: 0; right: 0; bottom: 0; height: min(26vw, 22rem); }
+  .peak {
+    position: absolute;
+    left: calc(var(--x) * 100%);
+    bottom: calc(var(--h) * min(26vw, 22rem) + 0.375rem);
+    height: var(--ld, var(--l));
+    border-left: 1px solid #9aa6ab;
+  }
+  .peak span {
+    position: absolute;
+    bottom: 100%;
+    left: -1px;
+    padding: 0 0 0.25rem 0.5rem;
+    border-left: 1px solid #9aa6ab;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: var(--ink-muted);
+  }
+  .peak b { display: block; font-weight: 600; color: var(--ink); }
+}
+
+@media (max-width: 46rem) {
+  body::before {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 11rem;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(#dfe4e6, #eef1f2);
+    -webkit-mask: url("images/belledonne.svg") no-repeat 30% bottom / 40rem 100%;
+    mask: url("images/belledonne.svg") no-repeat 30% bottom / 40rem 100%;
+  }
+  main, .colophon { position: relative; z-index: 1; }
+
+  /* The header ridge and Zone keep natural proportions instead of
+     squeezing the whole panorama into a phone's width. */
+  :root { --hero-foot: 9rem; }
+  .crest::before {
+    height: calc(var(--overhang) + var(--hero-foot) - 1.25rem);
+    background-size: 40rem 100%;
+    background-position: 20% bottom;
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 0.9;
+  }
+  #zone.band--ridge { padding-bottom: calc(10rem + var(--s6)); }
+  #zone.band--ridge::after {
+    height: 10rem;
+    -webkit-mask-size: 40rem 100%;
+    mask-size: 40rem 100%;
+    -webkit-mask-position: 35% bottom;
+    mask-position: 35% bottom;
+  }
+
+  #prestations.band--ridge { padding-bottom: calc(16.5rem + var(--s5)); }
+  #prestations.band--ridge::after {
+    height: 10rem;
+    bottom: -1px;
+    background: linear-gradient(#3b4145, var(--granite) 70%);
+    -webkit-mask: url("images/belledonne.svg") no-repeat 85% bottom / 40rem 100%;
+    mask: url("images/belledonne.svg") no-repeat 85% bottom / 40rem 100%;
+  }
+  #prestations .peaks {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 17rem;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  /* Same box as the ridge above, so each mark lands on its summit. */
+  .peaks__box {
+    position: absolute;
+    bottom: 0;
+    left: calc((100% - 40rem) * 0.85);
+    width: 40rem;
+    height: 10rem;
+  }
+  .peak {
+    position: absolute;
+    left: calc(var(--x) * 40rem);
+    bottom: calc(var(--h) * 10rem + 0.3rem);
+    height: var(--l);
+    border-left: 1px solid #9aa6ab;
+  }
+  .peak span {
+    position: absolute;
+    bottom: 100%;
+    left: -1px;
+    padding: 0 0 0.25rem 0.375rem;
+    border-left: 1px solid #9aa6ab;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    color: var(--ink-muted);
+  }
+  .peak b { display: block; font-weight: 600; color: var(--ink); }
+
+  #realisations {
+    position: relative;
+    background: var(--granite);
+    color: var(--snow);
+    padding-top: var(--s6);
+    padding-bottom: calc(6rem + var(--s7));
+  }
+  #realisations h2 { color: var(--snow); }
+  #realisations .band__head p,
+  #realisations .shot figcaption { color: var(--snow-muted); }
+  #realisations .shot img { background: var(--granite-deep); }
+  #realisations .pair__tag { background: var(--snow); color: var(--glacier); }
+  #realisations::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 6rem;
+    background: var(--snow);
+    pointer-events: none;
+    -webkit-mask: url("images/belledonne.svg") no-repeat 15% bottom / 34rem 100%;
+    mask: url("images/belledonne.svg") no-repeat 15% bottom / 34rem 100%;
+  }
+  #realisations > .wrap { position: relative; z-index: 1; }
+  #deroule { padding-top: 0; }
 }
 
 /* --- Zone ---------------------------------------------------------------- */
@@ -723,6 +948,36 @@ p:last-child { margin-bottom: 0; }
   padding-block: 0.375rem;
 }
 .contact__tel:hover { color: var(--glacier); }
+.contact__tel svg { display: none; }
+
+/* On a phone the call bar steps aside here, so the number itself takes the
+   shape of the call button and the visitor still has one to tap. */
+@media (max-width: 46rem) {
+  .band--granite .contact__tel,
+  .band--granite .contact__tel:hover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s3);
+    width: 100%;
+    min-height: 3.5rem;
+    padding: var(--s3) var(--s4);
+    border-radius: 4px;
+    background: var(--snow);
+    color: var(--granite);
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .contact__tel svg { display: block; flex: none; }
+}
+@media (min-width: 46.0625rem) {
+  .band--granite .contact__tel:hover,
+  .band--granite .contact__tel:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+}
 
 .contact__label {
   margin: 0 0 var(--s2);
