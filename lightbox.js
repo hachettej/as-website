@@ -5,6 +5,12 @@
   var links = Array.prototype.slice.call(document.querySelectorAll('.gallery a.zoom'));
   if (!links.length || !window.HTMLDialogElement) return;
 
+  // Icônes dessinées dans le même trait que la loupe.
+  function ICON(d) {
+    return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"' +
+      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+  }
+
   var box = document.createElement('dialog');
   box.className = 'lightbox';
   box.setAttribute('aria-label', 'Photos des chantiers');
@@ -12,13 +18,13 @@
     '<div class="lightbox__bar">' +
       '<span class="lightbox__count" aria-live="polite"></span>' +
       '<span class="lightbox__tools">' +
-        '<button type="button" class="lightbox__btn" data-act="close" aria-label="Fermer">×</button>' +
+        '<button type="button" class="lightbox__btn" data-act="close" aria-label="Fermer">' + ICON('M6 6l12 12M18 6 6 18') + '</button>' +
       '</span>' +
     '</div>' +
     '<div class="lightbox__stage">' +
       '<img class="lightbox__img" alt="">' +
-      '<button type="button" class="lightbox__btn lightbox__nav lightbox__nav--prev" data-act="prev" aria-label="Photo précédente">‹</button>' +
-      '<button type="button" class="lightbox__btn lightbox__nav lightbox__nav--next" data-act="next" aria-label="Photo suivante">›</button>' +
+      '<button type="button" class="lightbox__btn lightbox__nav lightbox__nav--prev" data-act="prev" aria-label="Photo précédente">' + ICON('M15 5l-7 7 7 7') + '</button>' +
+      '<button type="button" class="lightbox__btn lightbox__nav lightbox__nav--next" data-act="next" aria-label="Photo suivante">' + ICON('M9 5l7 7-7 7') + '</button>' +
     '</div>' +
     '<p class="lightbox__caption"></p>';
   document.body.appendChild(box);
