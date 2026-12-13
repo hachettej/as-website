@@ -164,16 +164,17 @@ p:last-child { margin-bottom: 0; }
 }
 
 /* The logo's ridge (Belledonne) stands large behind the hero and runs past
-   the photo's right edge. Anchored from the top so the summits always show;
-   only its foot is cut off by the block's lower edge. */
+   the photo's right edge. Its foot rests on the block's lower edge, the same
+   baseline as the skyline below; it shrinks to fit when the block is short,
+   so the summits always show. */
 .crest::after {
   content: "";
   position: absolute;
   right: -3%;
   top: var(--s4);
+  bottom: 0;
   width: min(58rem, 95vw);
-  aspect-ratio: 860 / 548;
-  background: url("images/mark.svg") no-repeat center / contain;
+  background: url("images/mark.svg") no-repeat right bottom / contain;
   opacity: 0.08;
   pointer-events: none;
 }
