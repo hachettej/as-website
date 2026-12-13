@@ -12,7 +12,6 @@
     '<div class="lightbox__bar">' +
       '<span class="lightbox__count" aria-live="polite"></span>' +
       '<span class="lightbox__tools">' +
-        '<button type="button" class="lightbox__btn" data-act="full" aria-label="Plein écran">⛶</button>' +
         '<button type="button" class="lightbox__btn" data-act="close" aria-label="Fermer">×</button>' +
       '</span>' +
     '</div>' +
@@ -28,7 +27,6 @@
   var count = box.querySelector('.lightbox__count');
   var caption = box.querySelector('.lightbox__caption');
   var stage = box.querySelector('.lightbox__stage');
-  var full = box.querySelector('[data-act="full"]');
   // Bouton loupe, dessiné en SVG (cercle, manche et signe plus).
   var NS = 'http://www.w3.org/2000/svg';
   var zoomBtn = document.createElement('button');
@@ -49,7 +47,8 @@
     icon.appendChild(el);
   });
   zoomBtn.appendChild(icon);
-  full.parentNode.insertBefore(zoomBtn, full);
+  var closeBtn = box.querySelector('[data-act="close"]');
+  closeBtn.parentNode.insertBefore(zoomBtn, closeBtn);
   var current = 0;
   var SCALE = 2.5;
   var zoomed = false;
@@ -80,8 +79,6 @@
     }
   }
 
-  if (!box.requestFullscreen) full.hidden = true;
-
   function show(i) {
     setZoom(false);
     current = (i + links.length) % links.length;
@@ -106,7 +103,6 @@
   }
 
   function close() {
-    if (document.fullscreenElement) document.exitFullscreen();
     setZoom(false);
     box.close();
   }
@@ -134,10 +130,6 @@
     else if (act === 'next') show(current + 1);
     else if (act === 'close') close();
     else if (act === 'zoom') setZoom(!zoomed);
-    else if (act === 'full') {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else box.requestFullscreen();
-    }
   });
 
   box.addEventListener('keydown', function (e) {

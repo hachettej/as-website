@@ -130,6 +130,10 @@ p:last-child { margin-bottom: 0; }
 
 .band--after-hero { padding-top: var(--band); }
 
+/* Arriving from the menu, a section's heading lands just under the sticky
+   masthead instead of a full band of empty padding below it. */
+.band[id] { scroll-margin-top: calc(var(--s5) - var(--band)); }
+
 .band__head { max-width: var(--measure); }
 .band__head p {
   margin-top: var(--s4);
@@ -171,6 +175,22 @@ p:last-child { margin-bottom: 0; }
   aspect-ratio: 860 / 548;
   background: url("images/mark.svg") no-repeat center / contain;
   opacity: 0.08;
+  pointer-events: none;
+}
+
+/* Further back still: the real Belledonne skyline, faint, as a landscape
+   on the left of the hero. It fades to a trace behind the logo's ridge on
+   the right, which stays the subject. */
+.crest::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: min(26vw, 22rem);
+  background: url("images/belledonne-nuit.svg") no-repeat center bottom / 100% 100%;
+  -webkit-mask-image: linear-gradient(to right, #000 30%, rgba(0, 0, 0, 0.15) 58%, rgba(0, 0, 0, 0.08));
+  mask-image: linear-gradient(to right, #000 30%, rgba(0, 0, 0, 0.15) 58%, rgba(0, 0, 0, 0.08));
   pointer-events: none;
 }
 
@@ -569,6 +589,29 @@ p:last-child { margin-bottom: 0; }
   .steps { grid-template-columns: repeat(4, 1fr); }
 }
 .step { border-top: 2px solid var(--glacier); }
+
+/* --- Belledonne -----------------------------------------------------------
+   The real skyline of the Belledonne range as seen from Grenoble, computed
+   from elevation data and drawn as a light pencil line along the foot of
+   the white sections. */
+/* The ridge sits entirely below the text, so it never crosses a line of
+   copy; the section's bottom padding is the ridge itself. Stretched a little
+   in height so the relief reads at a glance (about twice real proportions). */
+.band--ridge {
+  position: relative;
+  padding-bottom: calc(min(26vw, 22rem) + var(--s4));
+}
+.band--ridge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: min(26vw, 22rem);
+  background: url("images/belledonne.svg") no-repeat center bottom / 100% 100%;
+  pointer-events: none;
+}
+.band--ridge > .wrap { position: relative; z-index: 1; }
 
 /* --- Zone ---------------------------------------------------------------- */
 .zone__list {
