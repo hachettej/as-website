@@ -56,7 +56,15 @@
   var closeBtn = box.querySelector('[data-act="close"]');
   closeBtn.parentNode.insertBefore(zoomBtn, closeBtn);
   var current = 0;
-  var SCALE = 2.5;
+  // Grossissement de la loupe : jusqu'à ×2,5, mais jamais beaucoup plus que
+  // la définition réelle de la photo, sinon l'image devient floue. Avec des
+  // photos de 2500 px ou plus, la loupe atteint d'elle-même ×2,5.
+  var MAX_SCALE = 2.5, MIN_SCALE = 1.6;
+  var scale = MAX_SCALE;
+  function fitScale() {
+    var r = img.naturalWidth && img.offsetWidth ? img.naturalWidth / img.offsetWidth : MAX_SCALE;
+    return Math.max(MIN_SCALE, Math.min(MAX_SCALE, r));
+  }
   var zoomed = false;
 
   // Zoom : la photo est agrandie autour du point visé ; on se déplace dedans
@@ -79,7 +87,8 @@
     if (on) {
       if (x === undefined) img.style.transformOrigin = '50% 50%';
       else setOrigin(x, y);
-      img.style.transform = 'scale(' + SCALE + ')';
+      scale = fitScale();
+      img.style.transform = 'scale(' + scale + ')';
     } else {
       img.style.transform = '';
     }
@@ -162,7 +171,7 @@
     e.preventDefault();
     var t = e.touches[0];
     var o = (img.style.transformOrigin || '50% 50%').split(' ').map(parseFloat);
-    var k = 100 / (SCALE - 1);
+    var k = 100 / (scale - 1);
     var nx = Math.min(100, Math.max(0, o[0] - (t.clientX - last.x) / img.offsetWidth * k));
     var ny = Math.min(100, Math.max(0, o[1] - (t.clientY - last.y) / img.offsetHeight * k));
     img.style.transformOrigin = nx + '% ' + ny + '%';

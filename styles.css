@@ -176,7 +176,9 @@ p:last-child { margin-bottom: 0; }
 .crest::after {
   content: "";
   position: absolute;
-  right: -3%;
+  /* On wide screens it follows the text column instead of drifting to the
+     window edge; up to about 1500 px nothing changes. */
+  right: max(-3%, calc((100% - 96rem) / 2));
   top: var(--s4);
   bottom: 0;
   width: min(58rem, 95vw);
@@ -201,6 +203,19 @@ p:last-child { margin-bottom: 0; }
   -webkit-mask-image: linear-gradient(to right, #000 30%, rgba(0, 0, 0, 0.15) 58%, rgba(0, 0, 0, 0.08));
   mask-image: linear-gradient(to right, #000 30%, rgba(0, 0, 0, 0.15) 58%, rgba(0, 0, 0, 0.08));
   pointer-events: none;
+}
+
+/* On phones the buttons fill the lower part of the block, so the ridge
+   moves up behind the title, whole and clear of the buttons. */
+@media (max-width: 46rem) {
+  .crest::after {
+    top: var(--s2);
+    bottom: auto;
+    right: -2%;
+    width: 88vw;
+    height: 13rem;
+    background-position: right top;
+  }
 }
 
 .crest > * { position: relative; z-index: 1; }
@@ -648,6 +663,13 @@ p:last-child { margin-bottom: 0; }
   margin: var(--s5) 0 0;
   color: var(--ink-muted);
 }
+/* The place names stand out from the sentence, so a visitor finds their
+   commune at a glance. A name never breaks across two lines. */
+.commune {
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
 
 /* Heading on the left, text on the right, so a short section fills the row. */
 @media (min-width: 48rem) {
@@ -722,6 +744,48 @@ p:last-child { margin-bottom: 0; }
   display: inline-block;
   padding-block: 0.625rem;
   margin-block: -0.625rem;
+}
+
+/* --- Barre d'appel (téléphones) ------------------------------------------
+   Slides up from the bottom edge, under the thumb, once the hero buttons
+   have scrolled away; callbar.js decides when. While it shows, the
+   header's own button steps aside so there is only one way to call. */
+.callbar { display: none; }
+
+@media (max-width: 46rem) {
+  .callbar {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    padding: var(--s3) var(--gutter) calc(var(--s3) + env(safe-area-inset-bottom));
+    background: rgba(35, 40, 42, 0.94);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.18);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 260ms;
+  }
+  .callbar-on .callbar {
+    transform: none;
+    visibility: visible;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+  }
+  .callbar :focus-visible { outline-color: var(--glacier-pale); }
+  .callbar__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s2);
+    width: 100%;
+    min-height: 3rem;
+  }
+
+  .masthead .btn--sm { transition: opacity 160ms ease, visibility 0s linear 160ms; }
+  .callbar-on .masthead .btn--sm { opacity: 0; visibility: hidden; }
 }
 
 /* --- Colophon ------------------------------------------------------------
