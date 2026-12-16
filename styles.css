@@ -134,7 +134,7 @@ p:last-child { margin-bottom: 0; }
   padding-inline: var(--gutter);
 }
 
-.band { padding-block: var(--band); }
+.band { --pt: var(--band); padding-block: var(--pt) var(--band); }
 .band--tint { background: var(--mist); }
 .band--rule { border-top: 1px solid var(--rule); }
 
@@ -142,11 +142,11 @@ p:last-child { margin-bottom: 0; }
 
 /* The skyline under Prestations already separates it from the next
    section, so that section needs only a short lead-in. */
-#prestations + .band { padding-top: var(--s7); }
+#prestations + .band { --pt: var(--s7); }
 
 /* Arriving from the menu, a section's heading lands just under the sticky
    masthead instead of a full band of empty padding below it. */
-.band[id] { scroll-margin-top: calc(var(--s5) - var(--band)); }
+.band[id] { scroll-margin-top: calc(var(--s5) - var(--pt)); }
 
 .band__head { max-width: var(--measure); }
 .band__head p {
@@ -1022,7 +1022,7 @@ p:last-child { margin-bottom: 0; }
     position: relative;
     background: var(--granite);
     color: var(--snow);
-    padding-top: var(--s6);
+    --pt: var(--s6);
     padding-bottom: calc(6rem + var(--s7));
   }
   #realisations h2 { color: var(--snow); }
@@ -1116,6 +1116,22 @@ p:last-child { margin-bottom: 0; }
 }
 .map__town--left { transform: translate(calc(-100% - 0.55rem), -50%); }
 .map__town--out { font-weight: 400; color: var(--ink-muted); }
+/* The dot belongs to its label, so a hidden label never leaves a bare dot. */
+.map__town::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -0.55rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 1.5px #fff;
+  transform: translate(-50%, -50%);
+}
+.map__town--left::before { left: auto; right: -0.55rem; transform: translate(50%, -50%); }
+.map__town--main::before { width: 0.625rem; height: 0.625rem; }
+.map__town--out::before { background: var(--ink-muted); }
 @media (max-width: 30rem) { .map__town--extra { display: none; } }
 .map figcaption {
   display: flex;
@@ -1288,6 +1304,7 @@ p:last-child { margin-bottom: 0; }
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: flex-start;
   gap: var(--s4) var(--s6);
 }
 
@@ -1297,8 +1314,30 @@ p:last-child { margin-bottom: 0; }
 .colophon__legal {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--s4);
 }
+
+/* Row of monochrome profile icons (Google today, others later). */
+.colophon__social {
+  display: flex;
+  gap: var(--s3);
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.colophon .colophon__social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 0 0 -0.75rem;
+  padding: 0;
+  color: var(--snow-muted);
+  opacity: 0.7;
+}
+.colophon .colophon__social a:hover { color: var(--snow); opacity: 1; }
 
 /* --- Legal / prose ------------------------------------------------------- */
 .prose { max-width: var(--measure); }
