@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="styles.css">
 <script src="lightbox.js" defer></script>
 <script src="callbar.js" defer></script>
+<script src="carousel.js" defer></script>
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -79,9 +80,8 @@
     <a class="wordmark" href="./"><svg class="wordmark__mark" viewBox="0 0 860 548" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M4 543.6C4 543.4 13 528.2 24.1 509.9C60.9 448.8 98.7 384.7 140.3 312.8C157 284 202.4 207.6 232.3 158L248.9 130.4L262.5 94L276.1 57.5L308.3 31C326 16.4 340.9 4.4 341.5 4.3C342 4.1 346.3 12.2 351 22.3C355.6 32.3 365.4 52.9 372.6 68L385.8 95.5L398.5 103.6L411.2 111.7L423.7 141.6C430.5 158 437.4 174.7 439 178.5C440.6 182.3 447.5 198.9 454.3 215.3C468.1 248.1 467.9 247.7 487.3 266.8L493.7 273.2L496.8 267.8C498.4 264.9 504.8 252.8 511 241C521.8 220.3 522.6 219.1 531.4 210.2C536.4 205.1 541.7 200 543.1 198.9L545.8 197L551.6 206.5C554.7 211.8 557.6 216.3 558 216.5C558.6 216.9 582.9 182.7 611.5 141.3C615.6 135.3 619 131.3 619.8 131.5C620.5 131.8 628.6 136.4 637.8 141.9L654.5 151.8L680.4 202.6C710.1 260.8 739.3 317.7 792.8 421C813.4 460.9 836.1 504.7 843.1 518.4C850.2 532.1 856 543.4 856 543.6C856 543.8 827 544 791.6 544C741 544 727.1 543.7 726.7 542.8C726.4 542.1 715.8 515.9 703 484.5C690.2 453.1 679.5 426.9 679.3 426.3C678.9 425.3 660.7 425 594.9 424.8L511.1 424.5L523.3 403.3L535.5 382L598.8 382C633.5 382 662 381.8 662 381.6C662 381.1 613.2 267.9 604.9 249.2L602.5 243.8L599.4 249.2C597.7 252.1 589.4 266.4 580.8 281C572.3 295.6 557.1 321.7 547 339C536.9 356.3 510.7 400.9 488.7 438C466.7 475.1 447.9 506.7 447.1 508.2C446.2 509.8 445.3 511 445 510.9C444.7 510.9 436.3 486.1 426.2 455.7C387.2 337.9 355.1 244.9 329.8 176.3C317.6 143.1 314 134.7 314 139C314 140.6 283.7 209.6 235.1 318.7C226.3 338.6 219 355.4 219 356C219 356.7 244.4 357 300 357C344.6 357 381 357.2 381 357.4C381 357.6 382.4 362.2 384.1 367.6C392.8 395.3 395 402.6 395 403.8C395 404.8 376.3 405.1 297.2 405L199.5 404.8L193.2 419.2C173 464.9 144.7 528.6 140.3 538.2L137.6 544L70.8 544C34.1 544 4 543.8 4 543.6Z"/></svg><span>L’Artisan Alpin</span></a>
     <div class="masthead__right">
       <nav class="nav" aria-label="Sections du site">
-        <a href="#prestations">Prestations</a>
+        <a href="#prestations">Savoir-faire</a>
         <a href="#realisations">Chantiers</a>
-        <a href="#deroule">Déroulé</a>
         <a href="#zone">Zone</a>
       </nav>
       <a class="btn btn--light btn--sm" href="tel:+33643629226"><span class="call__word">Appeler</span><span class="call__num"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>06&nbsp;43&nbsp;62&nbsp;92&nbsp;26</span></a>
@@ -93,11 +93,9 @@
 
   <section class="hero">
     <div class="wrap">
-      <h1>Peintre en bâtiment et rénovation dans l’agglomération grenobloise.</h1>
-      <p class="hero__lead">
-        Peinture intérieure, façades, sols, ou rénovation complète d’un logement.
-        Le devis est gratuit et détaillé, le chantier est rendu propre.
-      </p>
+      <div class="hero__logo" role="img" aria-label="L’Artisan Alpin, peinture et rénovation"></div>
+      <h1>Peinture et rénovation dans l’agglomération grenobloise</h1>
+      <p class="hero__sub">Du simple rafraîchissement à la rénovation complète d’un logement</p>
       <div class="hero__actions">
         <a class="btn btn--light" href="tel:+33643629226">Appeler le 06 43 62 92 26</a>
         <a class="btn btn--outline" href="mailto:hachettej@gmail.com?subject=Demande%20de%20devis">Écrire un message</a>
@@ -121,44 +119,60 @@
 
   <section class="band band--after-hero band--ridge" id="prestations">
     <div class="wrap">
-      <div class="band__head">
-        <h2>Prestations</h2>
-        <p>Pour une pièce à repeindre comme pour un logement entier à rénover.</p>
+      <div class="band__head band__head--center">
+        <h2>Savoir-faire</h2>
       </div>
 
-      <dl class="services">
-        <div class="service">
-          <dt>Peinture intérieure</dt>
-          <dd>Murs, plafonds et boiseries. Les surfaces sont rebouchées, poncées et
-            recouvertes d’une sous-couche avant la finition.</dd>
-        </div>
-        <div class="service">
-          <dt>Façades et extérieurs</dt>
-          <dd>Nettoyage, traitement et reprise des fissures, puis mise en peinture. Les
-            volets, portails et ferronneries sont également pris en charge.</dd>
-        </div>
-        <div class="service">
-          <dt>Revêtements de sol</dt>
-          <dd>Pose de parquet flottant, stratifié, vinyle ou lino. Un ragréage est réalisé
-            lorsque le support le nécessite.</dd>
-        </div>
-        <div class="service">
-          <dt>Papier peint et enduits décoratifs</dt>
-          <dd>Pose de papier peint et de toile de verre, application d’enduits à effet.
-            Les supports sont préparés au préalable.</dd>
-        </div>
-        <div class="service">
-          <dt>Rénovation complète</dt>
-          <dd>Une pièce ou tout un logement&#8239;: cloisons, doublage, faux plafonds et
-            finitions. S’il faut d’autres artisans (électricien, plombier), le chantier
-            est organisé avec eux.</dd>
-        </div>
-        <div class="service">
-          <dt>Petits travaux</dt>
-          <dd>Un plafond à reprendre, une pièce à rafraîchir avant une vente ou une
-            location&#8239;: les petits chantiers sont également acceptés.</dd>
-        </div>
-      </dl>
+      <div class="trail">
+        <img class="trail__art" src="images/montagne.svg" width="1120" height="640" alt="">
+        <ol class="trail__stops">
+          <li class="stop stop--r stop--verte" style="--x:0.5375;--y:0.9">
+            <span class="stop__n" aria-hidden="true">1</span>
+            <div class="stop__txt">
+              <h3>Rafraîchissement</h3>
+              <p>Une pièce à remettre au propre, un plafond à reprendre.</p>
+            </div>
+          </li>
+          <li class="stop stop--l stop--verte" style="--x:0.2575;--y:0.74">
+            <span class="stop__n" aria-hidden="true">2</span>
+            <div class="stop__txt">
+              <h3>Peinture intérieure</h3>
+              <p>Murs, plafonds et boiseries.</p>
+            </div>
+          </li>
+          <li class="stop stop--r stop--bleue" style="--x:0.6375;--y:0.58">
+            <span class="stop__n" aria-hidden="true">3</span>
+            <div class="stop__txt">
+              <h3>Papier peint et enduits décoratifs</h3>
+              <p>Papier peint, toile de verre et enduits à effet.</p>
+            </div>
+          </li>
+          <li class="stop stop--l stop--bleue" style="--x:0.3775;--y:0.43">
+            <span class="stop__n" aria-hidden="true">4</span>
+            <div class="stop__txt">
+              <h3>Revêtements de sol</h3>
+              <p>Parquet flottant, stratifié, vinyle et lino.</p>
+            </div>
+          </li>
+          <li class="stop stop--r stop--rouge" style="--x:0.6175;--y:0.28">
+            <span class="stop__n" aria-hidden="true">5</span>
+            <div class="stop__txt">
+              <h3>Façades et extérieurs</h3>
+              <p>Façades, balcons, volets, portails et ferronneries.</p>
+            </div>
+          </li>
+          <li class="stop stop--l stop--noire" style="--x:0.5075;--y:0.1">
+            <span class="stop__n" aria-hidden="true">6</span>
+            <div class="stop__txt">
+              <h3>Rénovation complète</h3>
+              <p>Cloisons, doublage, faux plafonds et finitions, pour une pièce ou un logement entier.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <p class="trail__after">Plombier, électricien, menuisier&#8239;: l’entreprise peut faire appel à des artisans
+        de confiance si le chantier le nécessite, et mène les travaux jusqu’à la livraison.</p>
     </div>
     <div class="peaks" aria-hidden="true">
       <div class="peaks__box">
@@ -173,121 +187,332 @@
     <div class="wrap">
       <div class="band__head">
         <h2>Chantiers récents</h2>
-        <p>Quelques exemples de travaux terminés dans l’agglomération.</p>
+        <p>Travaux intérieurs et extérieurs terminés dans l’agglomération.</p>
       </div>
 
-      <ul class="gallery">
-        <li>
-          <figure class="shot">
-            <a class="zoom" href="images/realisations/piece-de-vie.webp"><img src="images/realisations/piece-de-vie.webp" width="1000" height="750" loading="lazy"
-                 alt="Cuisine ouverte sur la salle à manger, claustra en bois et sol en chêne clair."></a>
-            <figcaption>Pièce de vie ouverte&#8239;: cuisine, salle à manger et séjour.</figcaption>
-          </figure>
+      <ul class="gallery" tabindex="0" aria-label="Chantiers en photos, à faire défiler">
+        <li class="job">
+          <h3>Pièce de vie et claustra</h3>
+          <div class="job__row">
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/sejour-claustra.webp"><img src="images/realisations/sejour-claustra.webp" width="1500" height="1000" loading="lazy"
+                   alt="Séjour ouvert sur la cuisine, claustra en tasseaux de bois et parquet clair."></a>
+            </figure>
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/salle-a-manger.webp"><img src="images/realisations/salle-a-manger.webp" width="1500" height="1000" loading="lazy"
+                   alt="Pièce de vie rénovée&#8239;: salle à manger, salon et cuisine ouverte à îlot vert."></a>
+            </figure>
+          </div>
         </li>
-        <li>
-          <figure class="shot">
-            <a class="zoom" href="images/realisations/claustra.webp"><img src="images/realisations/claustra.webp" width="1000" height="750" loading="lazy"
-                 alt="Claustra en tasseaux de bois séparant l’entrée de la salle à manger."></a>
-            <figcaption>Claustra bois entre l’entrée et la salle à manger.</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure class="shot">
-            <a class="zoom" href="images/realisations/cuisine.webp"><img src="images/realisations/cuisine.webp" width="1000" height="750" loading="lazy"
-                 alt="Cuisine ouverte avec îlot et plan de travail foncé."></a>
-            <figcaption>Cuisine ouverte, murs et plafond repris.</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure class="shot">
-            <a class="zoom" href="images/realisations/sejour.webp"><img src="images/realisations/sejour.webp" width="1000" height="750" loading="lazy"
-                 alt="Séjour meublé ouvert sur la cuisine, murs taupe et sol en chêne clair."></a>
-            <figcaption>Séjour dans la continuité de la cuisine.</figcaption>
-          </figure>
-        </li>
-        <li class="gallery__wide">
-          <figure class="shot">
-            <div class="pair">
-              <div class="pair__side">
-                <a class="zoom" href="images/realisations/chantier-1-avant.webp"><img src="images/realisations/chantier-1-avant.webp" width="1000" height="500" loading="lazy"
-                     alt="Pièce de vie au stade des cloisons&#8239;: plaques de plâtre, bandes et fils électriques apparents."></a>
-                <span class="pair__tag">Avant</span>
+        <li class="job">
+          <h3>Cuisine rénovée</h3>
+          <div class="job__row">
+            <figure class="shot">
+              <div class="pair">
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/cuisine-avant.webp"><img src="images/realisations/cuisine-avant.webp" width="1600" height="738" loading="lazy"
+                   alt="Cuisine avant travaux&#8239;: façades, crédence et murs blancs."></a>
+                  <span class="pair__tag">Avant</span>
+                </div>
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/cuisine-apres.webp"><img src="images/realisations/cuisine-apres.webp" width="1600" height="738" loading="lazy"
+                   alt="La même cuisine après travaux&#8239;: façades en bois clair, crédence noire et murs taupe."></a>
+                  <span class="pair__tag">Après</span>
+                </div>
               </div>
-              <div class="pair__side">
-                <a class="zoom" href="images/realisations/chantier-1-apres.webp"><img src="images/realisations/chantier-1-apres.webp" width="1000" height="500" loading="lazy"
-                     alt="La même pièce après travaux&#8239;: murs et plafond peints en blanc, porte posée."></a>
-                <span class="pair__tag">Après</span>
-              </div>
-            </div>
-            <figcaption>Bandes, enduits et mise en peinture d’une pièce de vie.</figcaption>
-          </figure>
+            </figure>
+          </div>
         </li>
-        <li class="gallery__wide">
-          <figure class="shot">
-            <div class="pair">
-              <div class="pair__side">
-                <a class="zoom" href="images/realisations/chantier-2-avant.webp"><img src="images/realisations/chantier-2-avant.webp" width="1000" height="500" loading="lazy"
-                     alt="Grande pièce au stade des plaques de plâtre, baie vitrée encore protégée."></a>
-                <span class="pair__tag">Avant</span>
+        <li class="job">
+          <h3>Salle d’eau, WC et dégagement</h3>
+          <div class="job__row">
+            <figure class="shot">
+              <div class="pair">
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/couloir-avant.webp"><img src="images/realisations/couloir-avant.webp" width="1200" height="1600" loading="lazy"
+                   alt="Dégagement avant travaux&#8239;: plaques de plâtre abîmées et sol brut."></a>
+                  <span class="pair__tag">Avant</span>
+                </div>
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/couloir-apres.webp"><img src="images/realisations/couloir-apres.webp" width="1200" height="1600" loading="lazy"
+                   alt="Le même dégagement après travaux&#8239;: murs blancs et carrelage à cabochons noirs."></a>
+                  <span class="pair__tag">Après</span>
+                </div>
               </div>
-              <div class="pair__side">
-                <a class="zoom" href="images/realisations/chantier-2-apres.webp"><img src="images/realisations/chantier-2-apres.webp" width="1000" height="500" loading="lazy"
-                     alt="La même pièce une fois peinte, murs blancs et baie vitrée dégagée."></a>
-                <span class="pair__tag">Après</span>
+            </figure>
+            <figure class="shot">
+              <div class="pair">
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/wc-avant.webp"><img src="images/realisations/wc-avant.webp" width="1200" height="1600" loading="lazy"
+                   alt="WC avant travaux&#8239;: cloison ouverte et enduits dégradés."></a>
+                  <span class="pair__tag">Avant</span>
+                </div>
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/wc-apres.webp"><img src="images/realisations/wc-apres.webp" width="1200" height="1600" loading="lazy"
+                   alt="Les WC après travaux&#8239;: murs blancs, radiateur et carrelage à cabochons noirs."></a>
+                  <span class="pair__tag">Après</span>
+                </div>
               </div>
-            </div>
-            <figcaption>Préparation des supports puis finition blanche, murs et plafonds.</figcaption>
-          </figure>
+            </figure>
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/salle-d-eau.webp"><img src="images/realisations/salle-d-eau.webp" width="1600" height="1200" loading="lazy"
+                   alt="Salle d’eau aux murs blancs, meuble vasque en bois et carrelage blanc à cabochons noirs."></a>
+            </figure>
+          </div>
+        </li>
+        <li class="job">
+          <h3>Balcon</h3>
+          <div class="job__row">
+            <figure class="shot">
+              <div class="pair">
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/balcon-avant.webp"><img src="images/realisations/balcon-avant.webp" width="1600" height="738" loading="lazy"
+                   alt="Balcon avant travaux&#8239;: dalle tachée et garde-corps en bois usé."></a>
+                  <span class="pair__tag">Avant</span>
+                </div>
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/balcon-apres.webp"><img src="images/realisations/balcon-apres.webp" width="1600" height="738" loading="lazy"
+                   alt="Le même balcon après travaux&#8239;: dalle enduite et garde-corps en bois sombre."></a>
+                  <span class="pair__tag">Après</span>
+                </div>
+              </div>
+            </figure>
+            <figure class="shot">
+              <div class="pair">
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/sous-face-avant.webp"><img src="images/realisations/sous-face-avant.webp" width="738" height="1600" loading="lazy"
+                   alt="Sous-face du balcon avant travaux, enduit taché et écaillé."></a>
+                  <span class="pair__tag">Avant</span>
+                </div>
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/sous-face-apres.webp"><img src="images/realisations/sous-face-apres.webp" width="738" height="1600" loading="lazy"
+                   alt="La sous-face du balcon après travaux, enduit lisse et uniforme."></a>
+                  <span class="pair__tag">Après</span>
+                </div>
+              </div>
+            </figure>
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/balcon-detail.webp"><img src="images/realisations/balcon-detail.webp" width="1600" height="738" loading="lazy"
+                   alt="Balcon terminé vu de dessous, dalle nette et garde-corps en bois sombre."></a>
+            </figure>
+          </div>
+        </li>
+        <li class="job">
+          <h3>Portail et portillon</h3>
+          <div class="job__row">
+            <figure class="shot">
+              <div class="pair">
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/portail-avant.webp"><img src="images/realisations/portail-avant.webp" width="898" height="1600" loading="lazy"
+                   alt="Portail métallique décapé, avant peinture."></a>
+                  <span class="pair__tag">Avant</span>
+                </div>
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/portail-apres.webp"><img src="images/realisations/portail-apres.webp" width="1600" height="898" loading="lazy"
+                   alt="Le portail repeint en bleu, vu de la rue."></a>
+                  <span class="pair__tag">Après</span>
+                </div>
+              </div>
+            </figure>
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/portillon.webp"><img src="images/realisations/portillon.webp" width="898" height="1600" loading="lazy"
+                   alt="Portillon en ferronnerie repeint en bleu devant une maison ancienne."></a>
+            </figure>
+          </div>
+        </li>
+        <li class="job">
+          <h3>Plafond de cuisine</h3>
+          <div class="job__row">
+            <figure class="shot">
+              <div class="pair">
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/plafond-avant.webp"><img src="images/realisations/plafond-avant.webp" width="1600" height="898" loading="lazy"
+                   alt="Plafond de cuisine avant travaux&#8239;: peinture cloquée et traces d’humidité."></a>
+                  <span class="pair__tag">Avant</span>
+                </div>
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/plafond-apres.webp"><img src="images/realisations/plafond-apres.webp" width="1600" height="898" loading="lazy"
+                   alt="Le même plafond après travaux, lisse et blanc, au-dessus de la chaudière."></a>
+                  <span class="pair__tag">Après</span>
+                </div>
+              </div>
+            </figure>
+            <figure class="shot">
+              <div class="pair">
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/plafond-2-avant.webp"><img src="images/realisations/plafond-2-avant.webp" width="1600" height="898" loading="lazy"
+                   alt="Autre partie du plafond avant travaux, peinture écaillée sur toute la largeur."></a>
+                  <span class="pair__tag">Avant</span>
+                </div>
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/plafond-2-apres.webp"><img src="images/realisations/plafond-2-apres.webp" width="1600" height="898" loading="lazy"
+                   alt="Le plafond après travaux, vu côté fenêtres."></a>
+                  <span class="pair__tag">Après</span>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </li>
+        <li class="job">
+          <h3>Cuisine ouverte et séjour</h3>
+          <div class="job__row">
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/piece-de-vie.webp"><img src="images/realisations/piece-de-vie.webp" width="1000" height="750" loading="lazy"
+                   alt="Cuisine ouverte sur la salle à manger, claustra en bois et sol en chêne clair."></a>
+            </figure>
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/claustra.webp"><img src="images/realisations/claustra.webp" width="1000" height="750" loading="lazy"
+                   alt="Claustra en tasseaux de bois séparant l’entrée de la salle à manger."></a>
+            </figure>
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/cuisine.webp"><img src="images/realisations/cuisine.webp" width="1000" height="750" loading="lazy"
+                   alt="Cuisine ouverte avec îlot et plan de travail foncé."></a>
+            </figure>
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/sejour.webp"><img src="images/realisations/sejour.webp" width="1000" height="750" loading="lazy"
+                   alt="Séjour meublé ouvert sur la cuisine, murs taupe et sol en chêne clair."></a>
+            </figure>
+          </div>
+        </li>
+        <li class="job">
+          <h3>Cuisine avec îlot</h3>
+          <div class="job__row">
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/cuisine-grise.webp"><img src="images/realisations/cuisine-grise.webp" width="1600" height="1200" loading="lazy"
+                   alt="Cuisine blanche avec îlot central, sol gris et murs blancs."></a>
+            </figure>
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/cuisine-grise-2.webp"><img src="images/realisations/cuisine-grise-2.webp" width="1200" height="1600" loading="lazy"
+                   alt="La même cuisine vue en longueur, plan de travail clair et porte-fenêtre."></a>
+            </figure>
+          </div>
+        </li>
+        <li class="job">
+          <h3>Entrée</h3>
+          <div class="job__row">
+            <figure class="shot">
+              <div class="pair">
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/entree-avant.webp"><img src="images/realisations/entree-avant.webp" width="738" height="984" loading="lazy"
+                   alt="Entrée en arche avant travaux, murs vert pâle et porte en bois."></a>
+                  <span class="pair__tag">Avant</span>
+                </div>
+                <div class="pair__side">
+                  <a class="zoom" href="images/realisations/entree-apres.webp"><img src="images/realisations/entree-apres.webp" width="553" height="738" loading="lazy"
+                   alt="La même entrée après travaux&#8239;: murs beiges et porte blanche."></a>
+                  <span class="pair__tag">Après</span>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </li>
+        <li class="job">
+          <h3>Façades de cuisine repeintes</h3>
+          <div class="job__row">
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/cuisine-blanche.webp"><img src="images/realisations/cuisine-blanche.webp" width="1600" height="1200" loading="lazy"
+                   alt="Cuisine aux façades moulurées repeintes en blanc cassé."></a>
+            </figure>
+          </div>
+        </li>
+        <li class="job">
+          <h3>Poutre apparente</h3>
+          <div class="job__row">
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/poutre.webp"><img src="images/realisations/poutre.webp" width="1600" height="898" loading="lazy"
+                   alt="Pièce aux murs gris clair et plafond blanc, poutre ancienne conservée apparente."></a>
+            </figure>
+          </div>
+        </li>
+        <li class="job">
+          <h3>Combles aménagés</h3>
+          <div class="job__row">
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/combles.webp"><img src="images/realisations/combles.webp" width="1600" height="737" loading="lazy"
+                   alt="Chambre sous combles, murs clairs, spots encastrés et parquet."></a>
+            </figure>
+          </div>
+        </li>
+        <li class="job">
+          <h3>Terrasse</h3>
+          <div class="job__row">
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/terrasse.webp"><img src="images/realisations/terrasse.webp" width="1600" height="738" loading="lazy"
+                   alt="Terrasse dallée bordée d’un garde-corps en aluminium."></a>
+            </figure>
+          </div>
+        </li>
+        <li class="job">
+          <h3>Local professionnel</h3>
+          <div class="job__row">
+            <figure class="shot">
+              <a class="zoom" href="images/realisations/sas-vitre.webp"><img src="images/realisations/sas-vitre.webp" width="738" height="1600" loading="lazy"
+                   alt="Sas d’entrée vitré à cadre noir dans un local professionnel."></a>
+            </figure>
+          </div>
         </li>
       </ul>
     </div>
   </section>
 
-  <section class="band" id="deroule">
+  <section class="band band--facts" id="entreprise">
     <div class="wrap">
-      <div class="band__head">
-        <h2>Comment se passe un chantier</h2>
-        <p>De la première visite à la réception des travaux.</p>
-      </div>
-
-      <ol class="steps">
-        <li class="step">
-          <h3>Visite et devis</h3>
-          <p>La visite sur place est gratuite et sans engagement. Elle permet de voir
-            les lieux et de choisir les finitions et les teintes. Le devis détaillé
-            est remis sous une semaine.</p>
-        </li>
-        <li class="step">
-          <h3>Préparation et protection</h3>
-          <p>Les sols et les meubles sont protégés par des bâches. Les surfaces sont
-            ensuite rebouchées, poncées et recouvertes d’une sous-couche.</p>
-        </li>
-        <li class="step">
-          <h3>Mise en peinture</h3>
-          <p>Les finitions prévues au devis sont appliquées, en deux couches si
-            nécessaire, dans les délais annoncés.</p>
-        </li>
-        <li class="step">
-          <h3>Finitions et nettoyage</h3>
-          <p>Les dernières retouches sont faites, les protections retirées et le chantier
-            nettoyé. Les travaux sont ensuite réceptionnés avec le client.</p>
-        </li>
-      </ol>
+      <ul class="facts" aria-label="L’entreprise en bref">
+        <li>Artisan depuis 2011</li>
+        <li>Assurance décennale</li>
+        <li>Devis gratuit</li>
+        <li>Expertise du bâtiment</li>
+      </ul>
     </div>
   </section>
 
   <section class="band band--rule band--ridge" id="zone">
-    <div class="wrap split">
-      <div class="band__head">
-        <h2>Zone d’intervention</h2>
+    <div class="wrap zone">
+      <div class="zone__text">
+        <div class="band__head">
+          <h2>Zone d’intervention</h2>
+        </div>
+        <p class="zone__list">
+          L’entreprise est basée à <span class="commune">Jarrie</span> et intervient à <span class="commune">Grenoble</span> et dans la plupart
+          des communes de la métropole&#8239;: <span class="commune">Eybens</span>, <span class="commune">Poisat</span>, <span class="commune">Herbeys</span>, <span class="commune">Saint-Martin-d’Hères</span>,
+          <span class="commune">Gières</span>, <span class="commune">Échirolles</span>, <span class="commune">Le Pont-de-Claix</span>, <span class="commune">Claix</span>, <span class="commune">Bresson</span>, <span class="commune">Meylan</span> et <span class="commune">La Tronche</span>,
+          ainsi que <span class="commune">Saint-Martin-d’Uriage</span>, <span class="commune">Vizille</span> et <span class="commune">Brié-et-Angonnes</span>. Dans les autres
+          communes de l’Isère, l’intervention dépend de la taille du chantier.
+        </p>
       </div>
-      <p class="zone__list">
-        L’entreprise est basée à <span class="commune">Jarrie</span> et intervient à <span class="commune">Grenoble</span> et dans la plupart
-        des communes de la métropole&#8239;: <span class="commune">Eybens</span>, <span class="commune">Poisat</span>, <span class="commune">Herbeys</span>, <span class="commune">Saint-Martin-d’Hères</span>,
-        <span class="commune">Gières</span>, <span class="commune">Échirolles</span>, <span class="commune">Le Pont-de-Claix</span>, <span class="commune">Claix</span>, <span class="commune">Bresson</span>, <span class="commune">Meylan</span> et <span class="commune">La Tronche</span>,
-        ainsi que <span class="commune">Saint-Martin-d’Uriage</span>, <span class="commune">Vizille</span> et <span class="commune">Brié-et-Angonnes</span>. Dans les autres
-        communes de l’Isère, l’intervention dépend de la taille du chantier.
-      </p>
+      <figure class="map">
+        <div class="map__frame">
+          <img src="images/sillon-alpin.svg" width="1000" height="963" loading="lazy"
+               alt="Carte des environs de Grenoble, entre Chartreuse, Vercors et Belledonne. La zone d’intervention couvre Grenoble et les communes voisines, du Sappey à Vif et de Sassenage à Villard-Bonnot, sans Crolles ni Chamrousse.">
+          <div class="map__labels" aria-hidden="true">
+          <span class="map__massif" style="--x:47%;--y:11%">Chartreuse</span>
+          <span class="map__massif" style="--x:11%;--y:53%">Vercors</span>
+          <span class="map__massif" style="--x:86%;--y:40%">Belledonne</span>
+          <span class="map__way" style="--x:80%;--y:5%">Chambéry</span>
+          <span class="map__way" style="--x:9%;--y:14%">Valence</span>
+          <span class="map__town map__town--left" style="--x:40.1%;--y:49.2%">Grenoble</span>
+          <span class="map__town" style="--x:50.8%;--y:42.9%">Meylan</span>
+          <span class="map__town" style="--x:47.3%;--y:52.4%">St-Martin-d’Hères</span>
+          <span class="map__town map__town--left" style="--x:38.5%;--y:60.0%">Échirolles</span>
+          <span class="map__town map__town--extra" style="--x:44.4%;--y:59.0%">Eybens</span>
+          <span class="map__town map__town--left" style="--x:27.9%;--y:66.5%">Claix</span>
+          <span class="map__town map__town--left" style="--x:44.0%;--y:69.5%">Jarrie</span>
+          <span class="map__town" style="--x:49.9%;--y:79.1%">Vizille</span>
+          <span class="map__town" style="--x:63.7%;--y:58.4%">St-Martin-d’Uriage</span>
+          <span class="map__town map__town--out" style="--x:25.5%;--y:22.4%">Voreppe</span>
+          <span class="map__town map__town--left" style="--x:32.9%;--y:37.5%">Saint-Égrève</span>
+          <span class="map__town map__town--left map__town--extra" style="--x:27.1%;--y:42.7%">Sassenage</span>
+          <span class="map__town map__town--out" style="--x:69.5%;--y:24.5%">Crolles</span>
+          <span class="map__town map__town--extra" style="--x:69.5%;--y:34.2%">Villard-Bonnot</span>
+          <span class="map__town map__town--extra" style="--x:60.2%;--y:45.0%">Domène</span>
+          <span class="map__town map__town--extra" style="--x:50.7%;--y:28.9%">Le Sappey</span>
+          <span class="map__town map__town--out" style="--x:70.4%;--y:67.3%">Chamrousse</span>
+          <span class="map__town" style="--x:31.1%;--y:87.4%">Vif</span>
+          <span class="map__town map__town--left map__town--extra" style="--x:31.6%;--y:74.8%">Varces</span>
+          </div>
+        </div>
+        <figcaption><span class="map__item"><span class="map__key map__key--zone"></span>Zone d’intervention habituelle</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -334,6 +559,7 @@
     <p>L’Artisan Alpin, peinture et rénovation à Jarrie (38).</p>
     <p class="colophon__legal">
       <a href="mentions-legales.html">Mentions légales</a>
+      <a href="https://share.google/KYzcqzObSTQZQDQJB" rel="noopener" target="_blank">Laisser un avis Google</a>
       <span>SIRET 534 596 069 00029</span>
     </p>
   </div>

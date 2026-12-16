@@ -142,6 +142,9 @@
     count.textContent = (current + 1) + ' / ' + slides.length;
     caption.textContent = '';
     var legend = slide.figure && slide.figure.querySelector('figcaption');
+    // Dans la galerie par chantier, la légende est le titre du chantier.
+    var job = slide.figure && slide.figure.closest('.job');
+    if (!legend && job) legend = job.querySelector('h3');
     if (slide.links.length > 1) {
       var b = document.createElement('b');
       b.textContent = 'Avant et après · ';
