@@ -42,7 +42,10 @@
   document.body.appendChild(box);
 
   var view = box.querySelector('.lightbox__view');
-  var img = null; // la photo active (celle que la loupe agrandit)
+  // Les photos de la vue : sur une paire avant/après, la loupe agrandit les
+  // deux ensemble, au même endroit, pour comparer le même détail.
+  var imgs = [];
+  var img = null; // photo de référence pour le calcul du grossissement
   var count = box.querySelector('.lightbox__count');
   var caption = box.querySelector('.lightbox__caption');
   var stage = box.querySelector('.lightbox__stage');
@@ -75,36 +78,41 @@
   var MAX_SCALE = 2.5, MIN_SCALE = 1.6;
   var scale = MAX_SCALE;
   function fitScale() {
-    var r = img.naturalWidth && img.offsetWidth ? img.naturalWidth / img.offsetWidth : MAX_SCALE;
+    var r = MAX_SCALE;
+    imgs.forEach(function (im) {
+      if (im.naturalWidth && im.offsetWidth) r = Math.min(r, im.naturalWidth / im.offsetWidth);
+    });
     return Math.max(MIN_SCALE, Math.min(MAX_SCALE, r));
   }
+  function setAll(prop, value) { imgs.forEach(function (im) { im.style[prop] = value; }); }
   var zoomed = false;
 
   // Zoom : la photo est agrandie autour du point visé ; on se déplace dedans
   // en bougeant la souris, ou en faisant glisser le doigt.
-  function setOrigin(x, y) {
+  function setOrigin(x, y, ref) {
     // offsetLeft/Width ignorent l'agrandissement : on raisonne sur la photo
-    // à sa taille normale, dans la zone d'affichage.
-    var r = img.offsetParent.getBoundingClientRect();
-    var w = img.offsetWidth, h = img.offsetHeight;
-    var left = r.left + img.offsetLeft, top = r.top + img.offsetTop;
+    // visée à sa taille normale, et le même point sert pour toutes.
+    ref = ref || img;
+    var r = ref.offsetParent.getBoundingClientRect();
+    var w = ref.offsetWidth, h = ref.offsetHeight;
+    var left = r.left + ref.offsetLeft, top = r.top + ref.offsetTop;
     var px = Math.min(100, Math.max(0, (x - left) / w * 100));
     var py = Math.min(100, Math.max(0, (y - top) / h * 100));
-    img.style.transformOrigin = px + '% ' + py + '%';
+    setAll('transformOrigin', px + '% ' + py + '%');
   }
-  function setZoom(on, x, y) {
+  function setZoom(on, x, y, ref) {
     if (!img) return;
     zoomed = on;
     box.classList.toggle('is-zoomed', on);
     zoomBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     zoomBtn.setAttribute('aria-label', on ? 'Dézoomer' : 'Zoomer');
     if (on) {
-      if (x === undefined) img.style.transformOrigin = '50% 50%';
-      else setOrigin(x, y);
+      if (x === undefined) setAll('transformOrigin', '50% 50%');
+      else setOrigin(x, y, ref);
       scale = fitScale();
-      img.style.transform = 'scale(' + scale + ')';
+      setAll('transform', 'scale(' + scale + ')');
     } else {
-      img.style.transform = '';
+      setAll('transform', '');
     }
   }
 
@@ -135,8 +143,7 @@
     view.textContent = '';
     view.classList.toggle('lightbox__view--duo', slide.links.length > 1);
     slide.links.forEach(function (link) { view.appendChild(frame(link)); });
-    var imgs = view.querySelectorAll('.lightbox__img');
-    // Sur une paire, la loupe agit par défaut sur la photo « après ».
+    imgs = Array.prototype.slice.call(view.querySelectorAll('.lightbox__img'));
     img = imgs[imgs.length - 1];
 
     count.textContent = (current + 1) + ' / ' + slides.length;
@@ -177,9 +184,7 @@
       // Un clic sur la photo zoome ou dézoome ; un clic à côté ferme.
       if (e.target.classList.contains('lightbox__img')) {
         if (moved) return;
-        if (zoomed && e.target !== img) setZoom(false);
-        img = e.target;
-        setZoom(!zoomed, e.clientX, e.clientY);
+        setZoom(!zoomed, e.clientX, e.clientY, e.target);
       } else if (zoomed) setZoom(false);
       else close();
       return;
@@ -201,7 +206,7 @@
 
   // Souris : la zone agrandie suit le pointeur.
   view.addEventListener('mousemove', function (e) {
-    if (zoomed && e.target === img) setOrigin(e.clientX, e.clientY);
+    if (zoomed && e.target.classList.contains('lightbox__img')) setOrigin(e.clientX, e.clientY, e.target);
   });
 
   // Doigt : faire glisser déplace la zone agrandie (dans le sens du geste).
@@ -211,14 +216,15 @@
     last = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
   }, { passive: true });
   view.addEventListener('touchmove', function (e) {
-    if (!zoomed || !last || e.touches.length !== 1 || e.target !== img) return;
+    if (!zoomed || !last || e.touches.length !== 1) return;
     e.preventDefault();
+    var ref = e.target.classList.contains('lightbox__img') ? e.target : img;
     var t = e.touches[0];
     var o = (img.style.transformOrigin || '50% 50%').split(' ').map(parseFloat);
     var k = 100 / (scale - 1);
-    var nx = Math.min(100, Math.max(0, o[0] - (t.clientX - last.x) / img.offsetWidth * k));
-    var ny = Math.min(100, Math.max(0, o[1] - (t.clientY - last.y) / img.offsetHeight * k));
-    img.style.transformOrigin = nx + '% ' + ny + '%';
+    var nx = Math.min(100, Math.max(0, o[0] - (t.clientX - last.x) / ref.offsetWidth * k));
+    var ny = Math.min(100, Math.max(0, o[1] - (t.clientY - last.y) / ref.offsetHeight * k));
+    setAll('transformOrigin', nx + '% ' + ny + '%');
     last = { x: t.clientX, y: t.clientY };
     moved = true;
   }, { passive: false });

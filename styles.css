@@ -289,18 +289,97 @@ p:last-child { margin-bottom: 0; }
   .wordmark { padding-block: 0.4375rem; }
 }
 
-/* On a computer the header button shows the number itself, since a tel:
-   link may not dial anything there; on phones it simply says Appeler. */
-.call__num { display: none; }
-@media (min-width: 46.0625rem) {
-  .call__word { display: none; }
-  .call__num {
+/* --- Menu des téléphones ---------------------------------------------------
+   menu.js turns the logo into the menu button. Closed, only the logo shows
+   and the name has slid away to the right; open, the name slides back beside
+   the logo and the sections drop down under the header. */
+.menu-btn, .menu { display: none; }
+@media (max-width: 46rem) {
+  .has-menu .masthead__inner { justify-content: flex-start; gap: 0; }
+  .has-menu .masthead__right { margin-left: auto; }
+  .menu-btn {
     display: inline-flex;
     align-items: center;
-    gap: var(--s2);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0.25rem 0.5rem 0.25rem 0;
+    border: 0;
+    background: none;
+    color: var(--snow);
+    cursor: pointer;
   }
+  .menu-btn .wordmark__mark { display: block; }
+  .menu-btn__chev { flex: none; opacity: 0.75; transition: transform 200ms ease; }
+  .menu-open .menu-btn__chev { transform: rotate(180deg); }
+  .has-menu .wordmark .wordmark__mark { display: none; }
+  .has-menu .wordmark {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(2.5rem);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease, visibility 0s linear 240ms;
+  }
+  .has-menu.menu-open .wordmark {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease, visibility 0s;
+  }
+  .menu {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--granite);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.5rem);
+    transition: transform 200ms ease, opacity 160ms ease, visibility 0s linear 200ms;
+  }
+  .menu-open .menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: transform 200ms ease, opacity 160ms ease, visibility 0s;
+  }
+  .menu a {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--snow);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .menu a:first-child { border-top: 0; }
+  .menu :focus-visible, .menu-btn:focus-visible { outline-color: var(--glacier-pale); }
+}
+@media (max-width: 46rem) and (prefers-reduced-motion: reduce) {
+  .has-menu .wordmark, .menu, .menu-btn__chev { transition: none; }
+}
+
+/* The header says Appeler on every screen. On a computer it carries a phone
+   icon, and an envelope beside it opens a message; on phones the menu's
+   Contact entry does that. */
+.call__icon, .mail-btn { display: none; }
+@media (min-width: 46.0625rem) {
+  .masthead .call { display: inline-flex; align-items: center; gap: var(--s2); }
+  .call__icon { display: block; flex: none; }
+  .mail-btn {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-right: calc(-1 * clamp(0.25rem, 2vw, 1.25rem));
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    color: var(--snow);
+  }
+  .mail-btn:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--snow); }
+  .masthead :focus-visible { outline-color: var(--glacier-pale); }
 }
 
 /* Bottom padding has to clear the photo that is pulled up over it. */
@@ -464,10 +543,36 @@ p:last-child { margin-bottom: 0; }
    its bend. */
 .trail {
   --art: 15rem;
+  --arth: var(--art);
   position: relative;
   margin-top: var(--s6);
 }
-.trail__art { display: block; width: 100%; height: var(--art); }
+/* The drawing is the whole panorama: it runs past both sides of the box the
+   stops are placed in, and fades out instead of stopping at an edge. */
+.trail__art {
+  display: block;
+  width: 160%;
+  max-width: none;
+  margin-left: -21.5%;
+  height: var(--art);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 13%, #000 80%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 13%, #000 80%, transparent);
+}
+#prestations { overflow: hidden; }
+/* Summit names, in the sky just left of each summit. */
+.summit {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * var(--arth));
+  transform: translate(calc(-100% - 0.9rem), -100%);
+  text-align: right;
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+.summit b { display: block; font-weight: 600; color: var(--ink); }
 .trail__stops {
   margin: var(--s4) 0 0;
   padding: 0;
@@ -510,8 +615,9 @@ p:last-child { margin-bottom: 0; }
 .stop p { margin: var(--s1) 0 0; color: var(--ink-muted); }
 
 @media (min-width: 56rem) {
-  .trail { height: clamp(34rem, 50vw, 40rem); margin-top: var(--s5); }
-  .trail__art { position: absolute; inset: 0; height: 100%; }
+  .trail { --arth: 100%; height: clamp(34rem, 50vw, 40rem); margin-top: var(--s5); }
+  .trail__art { position: absolute; top: 0; left: -21.5%; margin: 0; height: 100%; }
+  .summit { font-size: 0.8125rem; transform: translate(calc(-100% - 1.5rem), -100%); }
   .trail__stops { margin: 0; }
   .stop {
     position: absolute;
@@ -715,6 +821,8 @@ p:last-child { margin-bottom: 0; }
   gap: var(--s2);
 }
 .lightbox__view--duo .lightbox__frame { overflow: hidden; }
+/* Zoomed, each photo stays inside its own half and the tag stays readable. */
+.lightbox__view--duo .lightbox__tag { position: relative; z-index: 1; }
 .lightbox__view--duo .lightbox__img { max-height: calc(100% - 2rem); }
 .lightbox__tag {
   padding: 0.1875rem 0.5rem;
@@ -738,6 +846,7 @@ p:last-child { margin-bottom: 0; }
 .lightbox.is-zoomed .lightbox__stage { overflow: hidden; touch-action: none; }
 .lightbox.is-zoomed .lightbox__nav { opacity: 0; pointer-events: none; }
 .lightbox.is-zoomed .lightbox__plus { display: none; }
+.lightbox.is-zoomed .lightbox__view--duo .lightbox__tag { position: absolute; top: var(--s2); left: var(--s2); }
 .lightbox__btn svg { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .lightbox__img { transition: none; }
@@ -890,68 +999,24 @@ p:last-child { margin-bottom: 0; }
   mask: url("images/belledonne.svg") no-repeat center bottom / 100% 100%;
 }
 
-/* On phones the page alternates snow and granite, with the range at each
-   change: under Prestations the skyline is drawn solid and its summits are
-   named; Réalisations sits on granite and the snow rises back into the
-   Entreprise block. A pale horizon also stays at the foot of the screen while the
-   white sections scroll past, so the mountains are never out of sight.
-   Summit positions are computed from Grenoble on real elevation data:
-   --x and --h place each summit as a fraction of the skyline's width and
-   height, --l is the length of its leader line (--ld on wider screens). */
-.peaks { display: none; }
-
-/* On wider screens the names sit above the pencil skyline of Prestations,
-   which spans the full width. */
-@media (min-width: 46.0625rem) {
-  #prestations.band--ridge { padding-bottom: calc(min(26vw, 22rem) + 8rem); }
-  #prestations .peaks {
-    display: block;
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: calc(min(26vw, 22rem) + 8rem);
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .peaks__box { position: absolute; left: 0; right: 0; bottom: 0; height: min(26vw, 22rem); }
-  .peak {
-    position: absolute;
-    left: calc(var(--x) * 100%);
-    bottom: calc(var(--h) * min(26vw, 22rem) + 0.375rem);
-    height: var(--ld, var(--l));
-    border-left: 1px solid #9aa6ab;
-  }
-  .peak span {
-    position: absolute;
-    bottom: 100%;
-    left: -1px;
-    padding: 0 0 0.25rem 0.5rem;
-    border-left: 1px solid #9aa6ab;
-    white-space: nowrap;
-    font-size: 0.875rem;
-    line-height: 1.3;
-    color: var(--ink-muted);
-  }
-  .peak b { display: block; font-weight: 600; color: var(--ink); }
+/* A pale horizon stays at the foot of the screen while the white sections
+   scroll past, on every screen, so the mountains are never out of sight. */
+body::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(11rem, 16vw, 15rem);
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(#dfe4e6, #eef1f2);
+  -webkit-mask: url("images/belledonne.svg") no-repeat 30% bottom / max(40rem, 100%) 100%;
+  mask: url("images/belledonne.svg") no-repeat 30% bottom / max(40rem, 100%) 100%;
 }
+main, .colophon { position: relative; z-index: 1; }
 
 @media (max-width: 46rem) {
-  body::before {
-    content: "";
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 11rem;
-    z-index: 0;
-    pointer-events: none;
-    background: linear-gradient(#dfe4e6, #eef1f2);
-    -webkit-mask: url("images/belledonne.svg") no-repeat 30% bottom / 40rem 100%;
-    mask: url("images/belledonne.svg") no-repeat 30% bottom / 40rem 100%;
-  }
-  main, .colophon { position: relative; z-index: 1; }
-
   /* The header ridge and Zone keep natural proportions instead of
      squeezing the whole panorama into a phone's width. */
   :root { --hero-foot: 9rem; }
@@ -972,81 +1037,6 @@ p:last-child { margin-bottom: 0; }
     mask-position: 35% bottom;
   }
 
-  #prestations.band--ridge { padding-bottom: calc(16.5rem + var(--s5)); }
-  #prestations.band--ridge::after {
-    height: 10rem;
-    bottom: -1px;
-    background: linear-gradient(#3b4145, var(--granite) 70%);
-    -webkit-mask: url("images/belledonne.svg") no-repeat 85% bottom / 40rem 100%;
-    mask: url("images/belledonne.svg") no-repeat 85% bottom / 40rem 100%;
-  }
-  #prestations .peaks {
-    display: block;
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 17rem;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  /* Same box as the ridge above, so each mark lands on its summit. */
-  .peaks__box {
-    position: absolute;
-    bottom: 0;
-    left: calc((100% - 40rem) * 0.85);
-    width: 40rem;
-    height: 10rem;
-  }
-  .peak {
-    position: absolute;
-    left: calc(var(--x) * 40rem);
-    bottom: calc(var(--h) * 10rem + 0.3rem);
-    height: var(--l);
-    border-left: 1px solid #9aa6ab;
-  }
-  .peak span {
-    position: absolute;
-    bottom: 100%;
-    left: -1px;
-    padding: 0 0 0.25rem 0.375rem;
-    border-left: 1px solid #9aa6ab;
-    white-space: nowrap;
-    font-size: 0.75rem;
-    line-height: 1.25;
-    color: var(--ink-muted);
-  }
-  .peak b { display: block; font-weight: 600; color: var(--ink); }
-
-  #realisations {
-    position: relative;
-    background: var(--granite);
-    color: var(--snow);
-    --pt: var(--s6);
-    padding-bottom: calc(6rem + var(--s7));
-  }
-  #realisations h2 { color: var(--snow); }
-  #realisations .band__head p,
-  #realisations .shot figcaption { color: var(--snow-muted); }
-  #realisations .shot img { background: var(--granite-deep); }
-  #realisations .pair__tag { background: var(--snow); color: var(--glacier); }
-  #realisations .gallery__btn { color: var(--snow); }
-  #realisations .job h3 { color: var(--snow); border-color: var(--glacier-pale); }
-  #realisations .gallery__btn:hover { background: var(--snow); border-color: var(--snow); color: var(--granite); }
-  #realisations::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 6rem;
-    background: var(--snow);
-    pointer-events: none;
-    -webkit-mask: url("images/belledonne.svg") no-repeat 15% bottom / 34rem 100%;
-    mask: url("images/belledonne.svg") no-repeat 15% bottom / 34rem 100%;
-  }
-  #realisations > .wrap { position: relative; z-index: 1; }
-  #entreprise { padding-top: 0; }
 }
 
 /* --- Zone ---------------------------------------------------------------- */
@@ -1291,6 +1281,36 @@ p:last-child { margin-bottom: 0; }
   .callbar-on .masthead .btn--sm { opacity: 0; visibility: hidden; }
 }
 
+/* --- Haut de page ----------------------------------------------------------
+   A quiet button at the lower right once the page has scrolled (top.js).
+   On phones it sits above the call bar. */
+.totop {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ink-muted);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease, visibility 0s linear 200ms, bottom 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.totop:hover { color: var(--glacier); border-color: var(--glacier); }
+.totop-on .totop { opacity: 1; visibility: visible; transition: opacity 200ms ease, visibility 0s, bottom 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+@media (max-width: 46rem) {
+  /* Clear of the call bar and of the pale horizon that stays on screen. */
+  .totop { bottom: calc(11.75rem + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .totop { transition: none; } }
+
 /* --- Colophon ------------------------------------------------------------
    A shade deeper than the quote block it follows. */
 .colophon {
@@ -1378,14 +1398,6 @@ p:last-child { margin-bottom: 0; }
   color: var(--ink-muted);
 }
 
-/* On a computer the mountain of services stands alone: the pencil skyline
-   and its summit names give way under Prestations, and stay under Zone. */
-@media (min-width: 56rem) {
-  #prestations.band--ridge { padding-bottom: var(--s7); }
-  #prestations.band--ridge::after,
-  #prestations .peaks { display: none; }
-}
-
 /* A section's subtitle, small and in italics under its heading. */
 .band__head .band__sub {
   margin-top: var(--s2);
@@ -1404,7 +1416,6 @@ p:last-child { margin-bottom: 0; }
   font-style: italic;
   color: var(--ink-muted);
 }
-@media (max-width: 46rem) { .trail__after { margin-bottom: var(--s6); } }
 
 /* Room between the centred title and the mountain. */
 .band__head--center + .trail { margin-top: var(--s7); }
@@ -1431,3 +1442,6 @@ p:last-child { margin-bottom: 0; }
   .hero > .wrap { display: flex; flex-direction: column; }
   .hero__sub { order: 3; margin-top: var(--s6); font-size: 0.9375rem; }
 }
+
+/* The summit stop's text sits a little higher, clear of the ridge line. */
+@media (min-width: 56rem) { .stop--noire .stop__txt { transform: translateY(-95%); } }
